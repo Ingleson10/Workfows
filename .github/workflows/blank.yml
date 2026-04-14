@@ -1,0 +1,41 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Clona o repositório
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      # Configura Node.js (ajuste a versão se necessário)
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Instala dependências
+      - name: Instalar dependências
+        run: npm install
+
+      # Rodar testes (opcional)
+      - name: Rodar testes
+        run: npm test
+
+      # Build do projeto
+      - name: Gerar build
+        run: npm run build
+
+      # Exemplo de deploy (GitHub Pages)
+      - name: Publicar no GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
