@@ -1,4 +1,4 @@
-name: Deploy
+name: Deploy Node Project
 
 on:
   push:
@@ -6,34 +6,29 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     steps:
-      # Clona o repositório
-      - name: Checkout do código
+      - name: Baixar código
         uses: actions/checkout@v4
 
-      # Configura Node.js (ajuste a versão se necessário)
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
 
-      # Instala dependências
       - name: Instalar dependências
-        run: npm install
+        run: npm ci
 
-      # Rodar testes (opcional)
-      - name: Rodar testes
-        run: npm test
-
-      # Build do projeto
       - name: Gerar build
         run: npm run build
 
-      # Exemplo de deploy (GitHub Pages)
       - name: Publicar no GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
